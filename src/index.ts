@@ -1,9 +1,11 @@
 import { PrismaClient } from "@prisma/client"
 import express from "express"
+import { config } from "dotenv";
 
+config()
 const app = express()
 const prismaClient = new PrismaClient();
-
+console.log(process.env.DATABASE_URL)
 app.get("/", async (req, res) => {
    
     const data = await prismaClient.user.findMany();
